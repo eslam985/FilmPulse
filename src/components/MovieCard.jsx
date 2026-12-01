@@ -8,7 +8,7 @@ const MovieCard = memo(({ movie }) => {
   const { toggleWatchlist, isInWatchlist } = useWatchlist();
 
   return (
-    <div className="group border-primary/20 bg-card hover:border-primary/80 flex flex-col overflow-hidden rounded-2xl border shadow-lg transition-all duration-300 hover:-translate-y-1">
+    <div className="group border-primary/20 bg-card hover:border-primary/80 flex flex-col overflow-hidden rounded-2xl border hover:-translate-y-1">
       {/* صورة البوستر */}
       <Link
         to={`/movie/${movie.id}`}
