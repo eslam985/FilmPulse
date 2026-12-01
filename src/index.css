@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+/* 1. ألوان الوضع النهاري الافتراضية */
+:root {
+  --bg-main: #e6e5e5;
+  --bg-card: #fff;
+  --text-main: #0f172a;
+  --brand-primary: #f43f5e;
+}
+
+/* 2. ألوان الوضع الليلي (تعمل تلقائياً عند وجود كلاس dark) */
+.dark {
+  --bg-main: #020617;
+  --bg-card: #050b2a;
+  --text-main: #ffffff;
+}
+
+#root {
+  background-color: var(--bg-main);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* 3. تحويل المتغيرات إلى كلاسات Tailwind */
+@theme inline {
+  --color-main: var(--bg-main);
+  --color-card: var(--bg-card);
+  --color-content: var(--text-main);
+  --color-primary: var(--brand-primary);
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-card text-content md:hover:bg-card/60 border-primary/20 cursor-pointer rounded-full border px-4 py-2 outline-none disabled:pointer-events-none disabled:opacity-40 md:hover:text-sm;
+  }
+}
+
+.initial-loader {
+  background-color: var(--bg-main);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid rgba(244, 63, 94, 0.2);
+  border-top-color: var(--brand-primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+.spinner-p {
+  color: var(--text-main);
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
