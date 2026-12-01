@@ -6,9 +6,8 @@ import useWatchlist from "../hooks/useWatchlist";
 
 const MovieCard = memo(({ movie }) => {
   const { toggleWatchlist, isInWatchlist } = useWatchlist();
-
   return (
-    <div className="group border-primary/20 bg-card hover:border-primary/80 flex flex-col overflow-hidden rounded-2xl border hover:-translate-y-1">
+    <div className="group border-primary/20 bg-card md:hover:border-primary/80 flex flex-col overflow-hidden rounded-2xl border transition-transform duration-300 md:hover:-translate-y-1">
       {/* صورة البوستر */}
       <Link
         to={`/movie/${movie.id}`}
@@ -19,14 +18,15 @@ const MovieCard = memo(({ movie }) => {
             src={`${pathImg()}${movie.backdrop_path}`}
             alt={movie.title}
             loading="lazy"
-            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+            decoding="async"
+            className="h-full w-full object-cover transform-gpu transition-transform duration-500 md:group-hover:scale-105"
           />
         )}
 
-        {/* شارة التقييم */}
-        <div className="absolute top-3 right-3 flex items-center gap-1 rounded-lg border border-slate-800 bg-slate-950/85 px-2.5 py-1 text-xs font-semibold text-amber-400 backdrop-blur-md">
+        {/* شارة التقييم بدون backdrop-blur لتسريع الموبايل */}
+        <div className="absolute top-3 right-3 flex items-center gap-1 rounded-lg border border-slate-800 bg-slate-950/95 px-2.5 py-1 text-xs font-semibold text-amber-400">
           <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
-          <span> {movie.vote_average?.toFixed(1)} </span>
+          <span>{movie.vote_average?.toFixed(1)}</span>
         </div>
       </Link>
 
@@ -35,7 +35,7 @@ const MovieCard = memo(({ movie }) => {
         <div>
           <Link to={`/movie/${movie.id}`}>
             <h3
-              className="text-content/80 group-hover:text-primary mb-1.5 line-clamp-1 font-bold transition-colors"
+              className="text-content/80 md:group-hover:text-primary mb-1.5 line-clamp-1 font-bold transition-colors"
               dir="auto"
             >
               {movie.title}
@@ -51,10 +51,12 @@ const MovieCard = memo(({ movie }) => {
             <button
               onClick={() => toggleWatchlist(movie)}
               type="button"
-              className={`bg-main hover:bg-primary/20 hover:text-primary cursor-pointer rounded-lg p-1.5 transition-colors ${isInWatchlist(movie.id) ? "fill-primary text-primary" : "text-slate-400"} `}
+              className={`bg-main md:hover:bg-primary/20 md:hover:text-primary cursor-pointer rounded-lg p-1.5 transition-colors ${
+                isInWatchlist ? "text-primary" : "text-slate-400"
+              }`}
               title="إضافة لقائمتي"
             >
-              <Bookmark className="h-4 w-4" />
+              <Bookmark className={`h-4 w-4 ${isInWatchlist ? "fill-primary" : ""}`} />
             </button>
           </div>
         </div>
@@ -62,4 +64,5 @@ const MovieCard = memo(({ movie }) => {
     </div>
   );
 });
+
 export default MovieCard;
