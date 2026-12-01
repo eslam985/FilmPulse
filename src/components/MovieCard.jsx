@@ -2,10 +2,8 @@ import pathImg from "@utils/imageUtils";
 import { Bookmark, Calendar, Star } from "lucide-react";
 import { memo } from "react";
 import { Link } from "react-router-dom";
-import useWatchlist from "../hooks/useWatchlist";
 
-const MovieCard = memo(({ movie }) => {
-  const { toggleWatchlist, isInWatchlist } = useWatchlist();
+const MovieCard = memo(({ movie, isFavorite, onToggle }) => {
   return (
     <div className="group border-primary/20 bg-card md:hover:border-primary/80 flex flex-col overflow-hidden rounded-2xl border transition-transform duration-300 md:hover:-translate-y-1">
       {/* صورة البوستر */}
@@ -15,7 +13,7 @@ const MovieCard = memo(({ movie }) => {
       >
         {movie.backdrop_path && (
           <img
-            src={`${pathImg()}${movie.backdrop_path}`}
+            src={`${pathImg("w500")}${movie.backdrop_path}`}
             alt={movie.title}
             loading="lazy"
             decoding="async"
@@ -23,7 +21,7 @@ const MovieCard = memo(({ movie }) => {
           />
         )}
 
-        {/* شارة التقييم بدون backdrop-blur لتسريع الموبايل */}
+        {/* شارة التقييم */}
         <div className="absolute top-3 right-3 flex items-center gap-1 rounded-lg border border-slate-800 bg-slate-950/95 px-2.5 py-1 text-xs font-semibold text-amber-400">
           <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
           <span>{movie.vote_average?.toFixed(1)}</span>
@@ -49,14 +47,14 @@ const MovieCard = memo(({ movie }) => {
             </span>
 
             <button
-              onClick={() => toggleWatchlist(movie)}
+              onClick={() => onToggle(movie)}
               type="button"
               className={`bg-main md:hover:bg-primary/20 md:hover:text-primary cursor-pointer rounded-lg p-1.5 transition-colors ${
-                isInWatchlist ? "text-primary" : "text-slate-400"
+                isFavorite ? "text-primary" : "text-slate-400"
               }`}
               title="إضافة لقائمتي"
             >
-              <Bookmark className={`h-4 w-4 ${isInWatchlist ? "fill-primary" : ""}`} />
+              <Bookmark className={`h-4 w-4 ${isFavorite ? "fill-primary" : ""}`} />
             </button>
           </div>
         </div>

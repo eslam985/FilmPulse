@@ -2,6 +2,10 @@
 
 /* 1. ألوان الوضع النهاري الافتراضية */
 :root {
+  --font-cairo: "Cairo", sans-serif;
+  --font-tajawal: "Tajawal", sans-serif;
+
+
   --bg-main: #e6e5e5;
   --bg-card: #fff;
   --text-main: #0f172a;
@@ -15,11 +19,31 @@
   --text-main: #ffffff;
 }
 
+/* 3. تحويل المتغيرات إلى كلاسات Tailwind */
+@theme inline {
+  --font-sans: "Tajawal", sans-serif;
+  --font-cairo: "Cairo", sans-serif;
+  --font-tajawal: "Tajawal", sans-serif;
+  --font-display: "Poppins", sans-serif;
+
+  --color-main: var(--bg-main);
+  --color-card: var(--bg-card);
+  --color-content: var(--text-main);
+  --color-primary: var(--brand-primary);
+}
+
+
+@layer components {
+  .btn-primary {
+    @apply bg-card text-content md:hover:bg-card/60 border-primary/20 cursor-pointer rounded-full border px-4 py-2 outline-none disabled:pointer-events-none disabled:opacity-40 md:hover:text-sm;
+  }
+}
+
 html {
-    scroll-behavior: smooth;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    text-rendering: optimizeLegibility;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
 #root {
@@ -27,20 +51,7 @@ html {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
-}
-
-/* 3. تحويل المتغيرات إلى كلاسات Tailwind */
-@theme inline {
-  --color-main: var(--bg-main);
-  --color-card: var(--bg-card);
-  --color-content: var(--text-main);
-  --color-primary: var(--brand-primary);
-}
-
-@layer components {
-  .btn-primary {
-    @apply bg-card text-content md:hover:bg-card/60 border-primary/20 cursor-pointer rounded-full border px-4 py-2 outline-none disabled:pointer-events-none disabled:opacity-40 md:hover:text-sm;
-  }
+  font-family: var(--font-tajawal);
 }
 
 .initial-loader {

@@ -1,25 +1,32 @@
 <!doctype html>
-<html id="eleHtml" lang="ar">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>FilmPulse</title>
-    <link href="./src/index.css" rel="stylesheet" />
-    <link href="./src/index.css" rel="stylesheet" />
-    <script>
-      // قراءة الثيم وتطبيقه فوراً قبل رسم الصفحة
-      const savedTheme = JSON.parse(localStorage.getItem("theme")) || "dark";
-      document.documentElement.className = savedTheme;
-    </script>
-  </head>
+<html lang="ar">
 
-  <body>
-    <div id="root">
-      <div class="initial-loader">
-        <div class="spinner"></div>
-        <p class="spinner-p">جاري تجهيز FilmPulse...</p>
-      </div>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+
+  <title>FilmPulse</title>
+  <link href="./src/index.css" rel="stylesheet" />
+  <link rel="icon" type="image/png" href="/icon.png" />
+
+  <script>
+    const savedTheme = JSON.parse(localStorage.getItem("theme")) || "dark";
+    document.documentElement.className = savedTheme;
+  </script>
+</head>
+
+<body>
+  <div id="root">
+    <div class="initial-loader">
+      <div class="spinner"></div>
+      <p class="spinner-p">جاري تجهيز FilmPulse...</p>
     </div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+  </div>
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+
 </html>

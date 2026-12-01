@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 
 import useDebounce from "@hooks/useDebounce";
 import instance from "@/api/tmdbApi";
@@ -14,19 +14,19 @@ const MoviesProvider = ({ children }) => {
   const [errorMsg, setErrorMsg] = useState(null);
   const [totalMovies, setTotalMovies] = useState(0);
 
-  const handleSearchChange = (value) => {
+  const handleSearchChange = useCallback((value) => {
     setSearchQuery(value);
     setPage(1);
-  };
+  }, []);
 
-  const handleClearSearch = () => {
+  const handleClearSearch = useCallback(() => {
     setSearchQuery("");
     setPage(1);
-  };
+  }, []);
 
-  const onPageChange = (pageNum) => {
+  const onPageChange = useCallback((pageNum) => {
     setPage(pageNum);
-  };
+  }, []);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -38,11 +38,11 @@ const MoviesProvider = ({ children }) => {
         ? { query: debouncedQuery.trim(), page }
         : { page };
 
-      const trgetUrl = debouncedQuery.trim()
+      const targetUrl = debouncedQuery.trim()
         ? "/search/movie"
         : "/trending/movie/week";
       try {
-        const res = await instance.get(trgetUrl, {
+        const res = await instance.get(targetUrl, {
           params: targetParam,
           signal: controller.signal,
         });
@@ -58,14 +58,12 @@ const MoviesProvider = ({ children }) => {
         const status = err.response?.status;
         let msg = "حدث خطأ غير متوقع أثناء جلب البيانات";
 
-        err.code === "ECONNABORTED" || err.name === "ETIMEDOUT"
-          ? (msg = "Request timed out. Please try again.")
-          : msg;
+        if (status === 404) msg = "لم يتم العثور على المحتوى المطلوب";
 
-        status === 404 ? (msg = "لم يتم العثور على المحتوى المطلوب") : msg;
-        status === 403 || status === 429
-          ? (msg = "429 Too Many Requests")
-          : msg;
+        if (status === 403 || status === 429) msg = "429 Too Many Requests";
+
+        if (err.code === "ECONNABORTED" || err.name === "ETIMEDOUT")
+          msg = "Request timed out. Please try again.";
 
         setErrorMsg(msg);
       } finally {
@@ -78,22 +76,37 @@ const MoviesProvider = ({ children }) => {
     fetchData();
     return () => controller.abort();
   }, [debouncedQuery, page]);
+
+  const contextValue = useMemo(
+    () => ({
+      searchQuery,
+      debouncedQuery,
+      isLoading,
+      errorMsg,
+      totalMovies,
+      movies,
+      totalPages,
+      page,
+      handleSearchChange,
+      handleClearSearch,
+      onPageChange,
+    }),
+    [
+      searchQuery,
+      debouncedQuery,
+      isLoading,
+      errorMsg,
+      totalMovies,
+      movies,
+      totalPages,
+      page,
+      handleClearSearch,
+      handleSearchChange,
+      onPageChange,
+    ],
+  );
   return (
-    <MoviesContext.Provider
-      value={{
-        searchQuery,
-        handleSearchChange,
-        handleClearSearch,
-        debouncedQuery,
-        isLoading,
-        errorMsg,
-        totalMovies,
-        movies,
-        totalPages,
-        page,
-        onPageChange,
-      }}
-    >
+    <MoviesContext.Provider value={contextValue}>
       {children}
     </MoviesContext.Provider>
   );

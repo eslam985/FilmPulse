@@ -1,5 +1,5 @@
 import { initLocalStorage, saveToStorage } from "@utils/localStorageUtils";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import WatchlistContext from "./WatchlistContext";
 
 const WatchlistProvider = ({ children }) => {
@@ -12,42 +12,44 @@ const WatchlistProvider = ({ children }) => {
     saveToStorage("watchlist", watchlist);
   }, [watchlist]);
 
-  const toggleWatchlist = (movie) => {
-    const isExistMovie = watchlist.find(
-      (m) => Number(m.id) === Number(movie.id),
-    );
-
-    if (!isExistMovie)
-      setWatchlist((currentWatchlist) => [...currentWatchlist, movie]);
-    else {
-      setWatchlist((prev) =>
-        prev.filter((m) => Number(m.id) !== Number(movie.id)),
+  // 1. نستخدم prev داخل setWatchlist لنستغني عن watchlist الخارجي وتظل الدالة ثابتة للأبد
+  const toggleWatchlist = useCallback((movie) => {
+    setWatchlist((prev) => {
+      const isExistMovie = prev.some(
+        (m) => Number(m.id) === Number(movie.id),
       );
-    }
-  };
 
-  const clearWatchlist = () => setWatchlist([]);
+      if (!isExistMovie) {
+        return [...prev, movie];
+      }
+      return prev.filter((m) => Number(m.id) !== Number(movie.id));
+    });
+  }, []);
 
-  const isInWatchlist = (movieId) => {
-    if (!movieId) return false;
+  const clearWatchlist = useCallback(() => setWatchlist([]), []);
 
-    const isMovieIdExist = watchlist.some(
-      (movie) => Number(movie.id) === Number(movieId),
-    );
+  const isInWatchlist = useCallback(
+    (movieId) => {
+      if (!movieId) return false;
+      return watchlist.some((movie) => Number(movie.id) === Number(movieId));
+    },
+    [watchlist],
+  );
 
-    return isMovieIdExist;
-  };
+  // 2. تثبيت كائن الـ value أيضاً لمنع إعادة رسم أي مكون يستخدم الـ Context بدون داعٍ
+  const contextValue = useMemo(
+    () => ({
+      clearWatchlist,
+      isInWatchlist,
+      toggleWatchlist,
+      watchlist,
+      watchlistCount,
+    }),
+    [clearWatchlist, isInWatchlist, toggleWatchlist, watchlist, watchlistCount],
+  );
 
   return (
-    <WatchlistContext.Provider
-      value={{
-        clearWatchlist,
-        isInWatchlist,
-        toggleWatchlist,
-        watchlist,
-        watchlistCount,
-      }}
-    >
+    <WatchlistContext.Provider value={contextValue}>
       {children}
     </WatchlistContext.Provider>
   );

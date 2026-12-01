@@ -1,4 +1,5 @@
 import useMovies from "../hooks/useMovies";
+import useWatchlist from "../hooks/useWatchlist"; // 1. استدعاء الهوك هنا مرة واحدة
 
 import { Film, Flame } from "lucide-react";
 
@@ -11,6 +12,9 @@ import ErrorState from "@components/errors/ErrorState";
 export default function HomePage() {
   const { debouncedQuery, isLoading, errorMsg, totalMovies, movies } =
     useMovies();
+  
+  // 2. جلب دوال المفضلة في الأب
+  const { toggleWatchlist, isInWatchlist } = useWatchlist();
 
   return (
     <main className="bg-main mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
@@ -80,7 +84,12 @@ export default function HomePage() {
         <>
           <div className="grid grid-cols-2 gap-6 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
             {movies.map((movie) => (
-              <MovieCard movie={movie} key={movie.id} />
+              <MovieCard
+                key={movie.id}
+                movie={movie}
+                isFavorite={isInWatchlist(movie.id)}
+                onToggle={toggleWatchlist}
+              />
             ))}
           </div>
 

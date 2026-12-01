@@ -3,7 +3,13 @@ import { Bookmark, Trash2 } from "lucide-react";
 import EmptyWatchlist from "../components/EmptyWatchlist";
 import useWatchlist from "../hooks/useWatchlist";
 export default function WatchlistPage() {
-  const { clearWatchlist, watchlist, watchlistCount } = useWatchlist();
+  const {
+    clearWatchlist,
+    watchlist,
+    watchlistCount,
+    toggleWatchlist,
+    isInWatchlist,
+  } = useWatchlist();
 
   return (
     <main className="bg-main mx-auto max-w-7xl flex-1 grow-2 flex-col px-2 py-8 sm:px-6 md:px-4 lg:px-8">
@@ -38,7 +44,12 @@ export default function WatchlistPage() {
       {watchlistCount > 0 && (
         <div className="grid grid-cols-2 gap-6 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
           {watchlist.map((movie) => (
-            <MovieCard movie={movie} key={movie.id} />
+            <MovieCard
+              key={movie.id}
+              movie={movie}
+              isFavorite={isInWatchlist(movie.id)}
+              onToggle={toggleWatchlist}
+            />
           ))}
         </div>
       )}
